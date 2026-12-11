@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import {Dimensions, StyleSheet, TouchableOpacity, View, Image, Vibration} from 'react-native';
+import {Dimensions, StyleSheet, TouchableOpacity, View, Image, Vibration, Platform} from 'react-native';
 import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import Check from './Check';
@@ -13,7 +13,9 @@ import {inMuseum, inVillager, inVillagerPhoto, inWishlist, inChecklist,getSettin
 import FadeInOut, { SpringIn } from "../components/FadeInOut";
 import { SubHeader } from './Formattings';
 import { getHourlySongTitle, MusicButtonComponent } from '../pages/SongsPage';
-import { GestureDetector, PanGestureHandler } from 'react-native-gesture-handler';
+import { GestureDetector, PanGestureHandler as NativePanGestureHandler } from 'react-native-gesture-handler';
+// On web the pan handler sets touch-action: none on the checkmark, so a swipe that starts there cannot scroll the list.
+const PanGestureHandler = Platform.OS === "web" ? ({children}) => children : NativePanGestureHandler;
 
 const museumCategories = ["Fish","Insects","Sea Creatures","Fossils","Art"]
 const villagerCategories = ["Villagers"]

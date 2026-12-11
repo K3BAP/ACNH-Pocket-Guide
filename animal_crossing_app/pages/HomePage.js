@@ -1,5 +1,5 @@
 import React, {Component, useCallback, useMemo, useRef, useState} from 'react';
-import {Animated, Vibration, Image, Dimensions, TouchableOpacity, TextInput, StyleSheet, Text, View, Keyboard, BackHandler, Button} from 'react-native';
+import {Animated, Vibration, Image, Dimensions, TouchableOpacity, TextInput, StyleSheet, Text, View, Keyboard, BackHandler, Button, Platform} from 'react-native';
 import Clock from '../components/Clock';
 import HomeContentArea from '../components/HomeContentArea';
 import {EventContainer,getEventsDay} from '../components/EventContainer';
@@ -211,7 +211,8 @@ class HomePage extends Component {
     }
     const sections = this.state.sections;
 
-    return <View>
+    // On web the page must fill the screen, otherwise the scroll view grows to its content height and cannot scroll.
+    return <View style={Platform.OS==="web" ? {flex:1} : undefined}>
       <View style={{position:"absolute", zIndex:0, top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center',overflow: "hidden" }}>
         {landscape}
       </View>
