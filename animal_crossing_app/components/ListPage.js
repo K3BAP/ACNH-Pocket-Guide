@@ -171,6 +171,16 @@ function ListPage(props){
   const popupOnlyLoading = React.useRef(null);
   const headerRef = React.useRef(null);
   const amountCollectedRef = React.useRef(null);
+  // The collected count from the last load. The header and footer that show it only exist once
+  // loading is over; on web React renders them after the load callback has finished, so setting
+  // the count right there hit nothing and the counters stayed at 0. Apply it after the render.
+  const itemsCollectedCount = React.useRef(undefined);
+  useEffect(()=>{
+    if(loading===false && itemsCollectedCount.current!==undefined){
+      headerRef?.current?.setSearchResultCount(itemsCollectedCount.current)
+      amountCollectedRef?.current?.setSearchResultCount(itemsCollectedCount.current)
+    }
+  }, [loading, data])
 
   const componentIsMounted = useRef(true);
 
@@ -920,6 +930,7 @@ function ListPage(props){
         }
       }
 
+      itemsCollectedCount.current = itemsCollected
       setData(dataUpdated)
       setRefresh(false)
       setLoading(false)
