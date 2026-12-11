@@ -100,7 +100,11 @@ class LoadFile extends Component {
               this.loadPopup?.setPopupVisible(true);
             }
         }}/>
-        <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="Please restart the application."/>
+        {Platform.OS === "web" ?
+          // A home screen web app can't easily be restarted by hand, so reload it to load the imported data.
+          <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="The app will now reload to load the imported data." button1={"OK"} button1Action={()=>{window.location.reload()}}/> :
+          <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="Please restart the application."/>
+        }
       </View>
     )
   }

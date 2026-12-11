@@ -104,6 +104,44 @@
           });
         });
       }
+
+      // Self-update. On iPhone a home screen app is usually resumed rather than restarted, so it
+      // would keep running the old version. Each time the app comes back to the foreground (at most
+      // once a minute), check whether a newer version is deployed. If so, download it first and then
+      // reload, so an interrupted download (e.g. no signal) leaves the working version in place.
+      (function () {
+        var lastCheck = Date.now();
+        var checking = false;
+        function currentBundle() {
+          var script = document.querySelector('script[src*="/bundles/"]');
+          return script ? new URL(script.src, location.href).pathname : null;
+        }
+        function checkForUpdate() {
+          if (checking || !navigator.onLine || Date.now() - lastCheck < 60000) return;
+          checking = true;
+          lastCheck = Date.now();
+          if (navigator.serviceWorker) {
+            navigator.serviceWorker.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
+          }
+          fetch('/', { cache: 'no-cache' })
+            .then(function (response) { return response.ok ? response.text() : ''; })
+            .then(function (html) {
+              var latest = (html.match(/\/bundles\/[^"']+\.js/) || [])[0];
+              var current = currentBundle();
+              if (!latest || !current || latest === current) return;
+              return fetch(latest).then(function (response) {
+                if (!response.ok) return;
+                return response.blob().then(function () { location.reload(); });
+              });
+            })
+            .catch(function () {})
+            .then(function () { checking = false; });
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkForUpdate();
+        });
+        window.addEventListener('focus', checkForUpdate);
+      })();
     </script>
   </body>
 </html>

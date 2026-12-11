@@ -67,6 +67,18 @@ async function handleAsset(request) {
   return response;
 }
 
+// The page's update check fetches '/' directly: always ask the network, and don't store the answer,
+// so the cached page keeps pointing at a bundle that is actually cached until the app reloads.
+async function handlePageCheck(request) {
+  try {
+    return await fetch(request);
+  } catch (e) {
+    const cached = await caches.match('/');
+    if (cached) return cached;
+    throw e;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -75,6 +87,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname === '/sw.js') return;
   if (request.mode === 'navigate') {
     event.respondWith(handleNavigation(request));
+  } else if (url.pathname === '/' || url.pathname === '/index.html') {
+    event.respondWith(handlePageCheck(request));
   } else {
     event.respondWith(handleAsset(request));
   }

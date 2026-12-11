@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Image, ScrollView, View, Dimensions, TouchableOpacity} from 'react-native';
+import {Image, ScrollView, View, Dimensions, TouchableOpacity, Platform} from 'react-native';
 import TextFont from '../components/TextFont'
 import SettingsContainer from '../components/SettingsContainer';
 import colors from '../Colors';
@@ -121,7 +121,10 @@ class SettingsPage extends Component {
           <ButtonComponent text="Reset Data" onPress={() => {this.popupWarning?.setPopupVisible(true)}} vibrate={100} color={colors.cancelButton[global.darkMode]}/>
           <Popup ref={(popupWarning) => this.popupWarning = popupWarning} text={attemptToTranslate("Reset") +" "+ attemptToTranslate(this.displayProfile)} textLower={attemptToTranslate("Would you like to reset all data, including your collection?") + "\n" + attemptToTranslate("This action cannot be undone.")} button2={"Reset"} button1={"Cancel"} button1Action={()=>{console.log("")}} button2Action={()=>{this.popupAreYouSure?.setPopupVisible(true)}}/>
           <Popup ref={(popupAreYouSure) => this.popupAreYouSure = popupAreYouSure} text={attemptToTranslate("Reset?")} textLower={attemptToTranslate("Are you sure?") + "\n" +attemptToTranslate("This action cannot be undone.")} button2={"Erase Data"} button1={"Cancel"} button1Action={()=>{console.log("")}} button2Action={()=>{AsyncStorage.clear(); this.popupRestart?.setPopupVisible(true)}}/>
-          <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="Please restart the application."/>
+          {Platform.OS === "web" ?
+            <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="The app will now reload." button1={"OK"} button1Action={()=>{window.location.reload()}}/> :
+            <Popup ref={(popupRestart) => this.popupRestart = popupRestart} text="Restart Required" textLower="Please restart the application."/>
+          }
           <View style={{height:50}}/>
           <MailLink/>
           <View style={{height: 50}}/>
