@@ -82,6 +82,13 @@
         margin-bottom: 24px;
       }
     </style>
+    <script>
+      // react-native-web measures the screen with window.visualViewport, which shrinks while the
+      // on-screen keyboard is open. The app then re-renders as if the screen had changed size,
+      // drops the focused search field and the keyboard closes again. Hide visualViewport so it
+      // measures the page instead, which the keyboard doesn't change (rotation still works).
+      try { Object.defineProperty(window, 'visualViewport', { value: undefined, configurable: true }); } catch (e) {}
+    </script>
   </head>
 
   <body>

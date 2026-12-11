@@ -188,6 +188,9 @@ function ListPage(props){
     setTimeout(async () => {
       let preLoadedFilters = await getStorage(props.title+"Filters","")
       console.log(preLoadedFilters)
+      // Declared before the early return below: that branch reads it, which throws in browsers
+      // (Android's engine let it pass) and left the counter at zero when saved filters existed.
+      let itemsCollected = 0
       // If data is "empty" it is when the page is first loaded
       if(searchFilters.length<=0 && data==="empty" && preLoadedFilters!==""){
         console.log("Avoiding loading items initially, some filters are set in memory because user previously had them set.")
@@ -199,7 +202,6 @@ function ListPage(props){
         firstLoaded=false;
         return
       }
-      let itemsCollected = 0
       let dataUpdated = [];
       let previousVariation = "";
       let previousDataCategory = "";
