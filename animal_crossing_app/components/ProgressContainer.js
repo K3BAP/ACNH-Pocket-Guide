@@ -1,10 +1,11 @@
 import React, {Component} from 'react';
-import {Image, StyleSheet, View, Text, TouchableNativeFeedback, Animated, Dimensions, TouchableOpacity, BackHandler} from 'react-native';
+import {Image, StyleSheet, View, Text, Animated, Dimensions, TouchableOpacity, BackHandler} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import colors from "../Colors"
 import { getSettingsString } from '../LoadJsonData';
 import { render } from 'react-dom';
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 
 export default class ProgressContainerToggle extends Component{
   constructor(props) {

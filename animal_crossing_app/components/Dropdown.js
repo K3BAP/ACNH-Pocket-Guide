@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Image, ScrollView, View, Dimensions, TouchableNativeFeedback} from 'react-native';
+import {Image, ScrollView, View, Dimensions} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import colors from '../Colors';
 import { Button, Menu, Divider, Provider } from 'react-native-paper';

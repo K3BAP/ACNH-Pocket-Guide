@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Share, Image, Vibration,StyleSheet, DrawerLayoutAndroid, View, Text,Clipboard} from 'react-native';
+import {Share, Image, Vibration,StyleSheet, View, Text,Clipboard, Platform} from 'react-native';
 import TextFont from './TextFont';
 import ButtonComponent from './ButtonComponent';
 import Popup from './Popup';
@@ -12,6 +12,7 @@ import {attemptToTranslate, getStorage, collectionListSave, loadGlobalData, setS
 import colors from "../Colors"
 import {profileNames} from "../pages/ProfilesPage"
 import { defaultToDoList, defaultTurnipList } from './TodoList';
+import { saveTextFileWeb, copyTextWeb, readClipboardWeb } from './webBackup';
 
 class LoadFile extends Component {
   constructor() {
@@ -385,7 +386,7 @@ class LoadClipboard extends Component {
         color={colors.okButton3[global.darkMode]}
         vibrate={5}
         onPress={async () => {
-          const text = await Clipboard.getString();
+          const text = Platform.OS === 'web' ? await readClipboardWeb() : await Clipboard.getString();
           var totalImported = await importAllData(text);
           this.setState({loadedNumber:totalImported}) 
           this.loadPopupResults?.setPopupVisible(true);
@@ -415,6 +416,10 @@ class ExportClipboard extends Component {
             var dataTotal = await getAllData();
             if(dataTotal==="" || dataTotal===false || dataTotal===undefined){
               console.log("Backup error. dataTotal appears to be undefined when exporting to clipboard.")
+            } else if (Platform.OS === 'web') {
+              if (await copyTextWeb(dataTotal)) {
+                this.exportPopup?.setPopupVisible(true);
+              }
             } else {
               await Share.share({
                 message: dataTotal,
@@ -464,7 +469,14 @@ class ExportFile extends Component {
             if(dataTotal==="" || dataTotal===false || dataTotal===undefined){
               console.log("Backup error. dataTotal appears to be undefined when exporting to file.")
             } else {
-              console.log(dataTotal)
+              if (Platform.OS === 'web') {
+                const result = await saveTextFileWeb("ACNHPocketGuideData.txt", dataTotal);
+                if (result === 'downloaded') {
+                  this.setState({message:"\n"+attemptToTranslate("File exported to") + "\n\nACNHPocketGuideData.txt", title:"Backup Successful"});
+                  this.exportPopup?.setPopupVisible(true);
+                }
+                return;
+              }
               const permissions = await StorageAccessFramework.requestDirectoryPermissionsAsync();
               if (permissions.granted) {
                 try{

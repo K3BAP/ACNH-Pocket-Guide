@@ -43,7 +43,9 @@
       "runtimeVersion": "1.0.0"
     },
     "web": {
-      "favicon": "./assets/icon.png"
+      "favicon": "./assets/icon.png",
+      "bundler": "metro",
+      "output": "single"
     },
     "plugins": [
       "sentry-expo",

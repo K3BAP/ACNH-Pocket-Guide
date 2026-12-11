@@ -1,17 +1,6 @@
 import React, { Component } from "react";
-import {
-  Modal,
-  StyleSheet,
-  Text,
-  View,
-  Vibration,
-  TextInput,
-  Image,
-  TouchableOpacity,
-  Dimensions,
-  TouchableNativeFeedback,
-  ScrollView
-} from "react-native";
+import {Modal, StyleSheet, Text, View, Vibration, TextInput, Image, TouchableOpacity, Dimensions, ScrollView} from "react-native";
+import TouchableNativeFeedback from "./TouchableNativeFeedback";
 import TextFont from "./TextFont";
 import ButtonComponent from "./ButtonComponent";
 import colors from "../Colors";

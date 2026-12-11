@@ -6,7 +6,7 @@ import colors from '../Colors';
 import ButtonComponent from "../components/ButtonComponent"
 import Popup from '../components/Popup'
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker from '../components/DateTimePicker';
 import {attemptToTranslate, deleteSavedPhotos, resetFilters, getSettingsString, deleteGeneratedData} from '../LoadJsonData';
 import {SubHeader, Paragraph, HeaderNote, MailLink, Header} from "../components/Formattings"
 import {PopupBottomCustom} from "../components/Popup"

@@ -1,5 +1,6 @@
 import React, {Component, useEffect, useState} from 'react';
-import {Animated, FlatList, TouchableNativeFeedback, Dimensions, Vibration, Image, StyleSheet, Text, View, TouchableOpacity} from 'react-native';
+import {Animated, FlatList, Dimensions, Vibration, Image, StyleSheet, Text, View, TouchableOpacity} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont';
 import colors from '../Colors'
 import {getPhoto} from "../components/GetPhoto"
@@ -13,7 +14,7 @@ import {VillagerPopupPopup} from "./HomePage"
 import {specialEvents, isDateInRange} from "../components/DateFunctions"
 import * as RootNavigation from '../RootNavigation.js';
 import  {ScrollView} from 'react-native-gesture-handler'
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import Check from '../components/Check';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 

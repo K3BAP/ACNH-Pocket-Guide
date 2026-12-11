@@ -34,6 +34,8 @@ import { Platform } from 'react-native';
 //   />
 
 export async function schedulePushNotification(date,time,name,body) {
+  // Scheduled local notifications are not available in a web app.
+  if (Platform.OS === 'web') return;
   const dateTrigger = new Date(date);
   const timeChosen = new Date(time)
   if(time!==""){
@@ -58,6 +60,7 @@ export async function schedulePushNotification(date,time,name,body) {
 }
 
 export async function logNextTriggerDate() {
+  if (Platform.OS === 'web') return;
   try {
     const nextTriggerDate = await Notifications.getNextTriggerDateAsync({
       seconds:10,
@@ -69,11 +72,13 @@ export async function logNextTriggerDate() {
 }
 
 export function cancelAllPushNotifications() {
+  if (Platform.OS === 'web') return;
   // console.log("cancelled all subscriptions")
   Notifications.cancelAllScheduledNotificationsAsync();
 }
 
 export async function registerForPushNotificationsAsync() {
+  if (Platform.OS === 'web') return false;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',

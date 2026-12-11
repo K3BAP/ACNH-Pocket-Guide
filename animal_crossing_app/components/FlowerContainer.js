@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Image, Vibration, TouchableOpacity, StyleSheet, DrawerLayoutAndroid, View, Text, TouchableNativeFeedback} from 'react-native';
+import {Image, Vibration, TouchableOpacity, StyleSheet, View, Text} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import colors from "../Colors"
 import {getMaterialImage, getToolPhoto} from "./GetPhoto"

@@ -19,7 +19,7 @@ import FadeInOut from "./FadeInOut"
 import { HeaderNote, MailLink, SubHeader } from "./Formattings";
 import * as RootNavigation from '../RootNavigation.js';
 import { Appearance } from 'react-native';
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import { attemptToTranslate, getSettingsString } from "../LoadJsonData";
 import { AnimatedPopupWrapper } from "./PopupAnimatedWrapper";
 import BottomSheet from 'react-native-scrollable-bottom-sheet';

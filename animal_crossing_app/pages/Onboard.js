@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
-import {View, Button, Image, ScrollView, Dimensions, Text} from 'react-native';
+import {View, Button, Image, ScrollView, Dimensions, Text, Platform} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import TextFont from '../components/TextFont';
 import Onboarding from 'react-native-onboarding-swiper';
 import ButtonComponent from '../components/ButtonComponent'
@@ -30,7 +30,13 @@ class Onboard extends Component {
         transitionAnimationDuration={global.reducedMotion ? 0 : 400}
         showDone={false}
         skipLabel= {<TextFont style={{fontSize: 20, color:"gray"}}>Skip</TextFont>}
-        imageContainerStyles = {{paddingBottom:30, marginTop:-70}}
+        // On web the library's flex: 0 collapses the image box to zero height; flex: -1 sizes it to its content.
+        imageContainerStyles = {{paddingBottom:30, marginTop:-70, ...(Platform.OS === "web" ? {flex: -1} : {})}}
+        // On web every page measures its position as 0, so the Next button could not scroll; give the list each page's position.
+        flatlistProps={Platform.OS === "web" ? {getItemLayout: (data, index) => {
+          const width = Dimensions.get("window").width;
+          return {length: width, offset: width * index, index};
+        }} : undefined}
         nextLabel= {
           <View>
             <Image

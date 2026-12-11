@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import { Animated, Text, View, Easing } from "react-native";
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import {getSettingsString} from "../LoadJsonData"
 
 class Check extends Component {

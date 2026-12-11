@@ -9,7 +9,7 @@ import FastImage from "../components/FastImage"
 import VillagerPopup from "../popups/VillagerPopup"
 import {VillagerPopupPopup} from "./HomePage"
 import GuideRedirectButton from "../components/PopupGuideRedirectButton"
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 
 export default class VillagersCompatibilityPage extends Component {
   constructor(props) {

@@ -1,5 +1,6 @@
 import React, {Component, useRef} from 'react';
-import {Dimensions, Linking, TextInput, Vibration,TouchableNativeFeedback,TouchableOpacity,StyleSheet, Text, View, Image, BackHandler} from 'react-native';
+import {Dimensions, Linking, TextInput, Vibration, TouchableOpacity, StyleSheet, Text, View, Image, BackHandler} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import {addHours, getCurrentDateObject, getDateStringMonthDay, getMonth, getWeekDayShort} from './DateFunctions';
 import {getStorage, checkOff, capitalize, commas, removeBrackets, attemptToTranslateSpecial} from "../LoadJsonData"
@@ -15,7 +16,7 @@ import ButtonComponent from "./ButtonComponent";
 import * as RootNavigation from '../RootNavigation.js';
 import { DropdownMenu } from './Dropdown';
 import FadeInOut from './FadeInOut';
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import { useFocusEffect } from '@react-navigation/native';
 
 export function TodoList(props){

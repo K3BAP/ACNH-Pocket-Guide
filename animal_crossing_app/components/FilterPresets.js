@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {View, TouchableNativeFeedback, Image, Vibration, TouchableOpacity} from 'react-native';
+import {View, Image, Vibration, TouchableOpacity} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import ListPage from '../components/ListPage';
 import colors from '../Colors.js';
 import {deleteFilterPreset, getFilterPresets, getSettingsString} from "../LoadJsonData"

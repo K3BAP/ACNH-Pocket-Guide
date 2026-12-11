@@ -1,8 +1,9 @@
 import React, {Component} from 'react';
-import {Share, ActivityIndicator, BackHandler, Image, TouchableNativeFeedback, Vibration, View, Dimensions, Text} from 'react-native';
+import {Share, ActivityIndicator, BackHandler, Image, Vibration, View, Dimensions, Text} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont'
 import colors from '../Colors'
-import { WebView } from 'react-native-webview';
+import { WebView } from '../components/WebView';
 import {getSettingsString, getStorage, openURL} from "../LoadJsonData"
 import Popup from "../components/Popup"
 import FadeInOut from "../components/FadeInOut"

@@ -5,7 +5,7 @@ import HomeContentArea from '../components/HomeContentArea';
 import {EventContainer,getEventsDay} from '../components/EventContainer';
 import StoreHoursContainer, { StoreHoursContainerHarvey } from '../components/StoreHoursContainer';
 import ProgressContainerToggle from '../components/ProgressContainer';
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import colors from '../Colors'
 import {setSettingsString, getCurrentVillagerNamesString, getInverseVillagerFilters, capitalize,countCollection,getStorage, countCollectionSpecial, collectionListRemoveDuplicates, countCollectionAchievements, countAchievements, inChecklist} from "../LoadJsonData"
 import TextFont from "../components/TextFont"
@@ -25,7 +25,7 @@ import FadeInOut from "../components/FadeInOut"
 import {getMaterialImage} from "../components/GetPhoto"
 import FastImage from "../components/FastImage"
 import {cancelAllPushNotifications} from "../Notifications"
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker from '../components/DateTimePicker';
 import ButtonComponent from "../components/ButtonComponent"
 import {SelectionImage} from "../components/Selections"
 import PopupChangelog from '../components/PopupChangelog';

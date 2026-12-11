@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Vibration, BackHandler, Dimensions, Text, View, StatusBar, Linking, LogBox, AccessibilityInfo } from 'react-native';
+import {Vibration, BackHandler, Dimensions, Text, View, StatusBar, Linking, LogBox, AccessibilityInfo, Platform } from 'react-native';
 import FAB, { FABWrapper } from './components/FAB';
 import CalendarPage, { AllEventsList, CalendarView } from './pages/CalendarPage';
 import SongsPage from './pages/SongsPage';
@@ -16,7 +16,7 @@ import AllItemsPage from './pages/AllItemsPage';
 import ProfilesPage from './pages/ProfilesPage';
 import CraftingPage from './pages/CraftingPage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import LottieView from 'lottie-react-native';
+import LottieView from './components/LottieView';
 import CreditsPage from './pages/CreditsPage';
 import FlowerPage from './pages/FlowerPage';
 import CardsPage from './pages/CardsPage';
@@ -61,13 +61,13 @@ import { DefaultTheme, Provider } from 'react-native-paper';
 import GlobalSearchPage from './pages/GlobalSearchPage';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as Sentry from 'sentry-expo';
-import {sentryConfig} from './sentryConfig.js'
+import {sentryConfig} from './sentryConfig'
 import * as Device from 'expo-device';
 import VillagerPhotoPoster from './pages/VillagerPhotoPoster';
 import TodoReorderPage from './pages/TodoReorderPage';
 import DonatePage from './pages/DonatePage';
 import 'expo-dev-client';
-import * as InAppPurchases from 'expo-in-app-purchases';
+import * as InAppPurchases from './InAppPurchases';
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import IngredientsPage from './pages/IngredientsPage';
 import PhotosPostersPage from './pages/PhotosPostersPage';
@@ -356,7 +356,8 @@ class App extends Component {
       firstLogin: firstLogin,
       loaded:true,
     });
-    if(getSettingsString("settingsAutoBackup")==="true"){
+    // Cloud backup is not available in the web version (see components/FirebaseBackup.web.js).
+    if(getSettingsString("settingsAutoBackup")==="true" && Platform.OS!=="web"){
       this.startAutoBackup();
     }
 

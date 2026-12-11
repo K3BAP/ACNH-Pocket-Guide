@@ -1,13 +1,6 @@
 import React, { Component } from 'react';
-import {
-  Dimensions,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  TouchableNativeFeedback,
-  Image,
-  Vibration,
-} from 'react-native';
+import {Dimensions, StyleSheet, TouchableOpacity, View, Image, Vibration} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import Check from './Check';
 import FastImage from './FastImage';

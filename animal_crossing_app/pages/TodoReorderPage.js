@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
-import { Text, View, StyleSheet, TouchableOpacity, Image, Vibration, TouchableNativeFeedback } from "react-native";
+import {Text, View, StyleSheet, TouchableOpacity, Image, Vibration} from "react-native";
+import TouchableNativeFeedback from "../components/TouchableNativeFeedback";
 import DraggableFlatList, {
   ScaleDecorator,
 } from "react-native-draggable-flatlist";

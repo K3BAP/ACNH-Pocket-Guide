@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1.00001, viewport-fit=cover"
+    />
+    <title>%WEB_TITLE%</title>
+    <!-- Private copy for personal use: keep it out of search engines. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Installable web app ("Add to Home Screen" on iPhone). -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="ACNH Guide" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <style>
+      /**
+       * Extend the react-native-web reset:
+       * https://github.com/necolas/react-native-web/blob/master/packages/react-native-web/src/exports/StyleSheet/initialRules.js
+       */
+      html,
+      body,
+      #root {
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+        margin: 0px;
+        padding: 0px;
+        min-height: 100%;
+      }
+      /* The app scrolls inside its own lists, so the page itself is exactly one screen tall. */
+      html,
+      body,
+      #root {
+        height: 100%;
+      }
+      #root {
+        flex-shrink: 0;
+        flex-basis: auto;
+        flex-grow: 1;
+        display: flex;
+        flex: 1;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        background-color: #1a1a1a;
+      }
+      body {
+        display: flex;
+        overflow: hidden;
+        overscroll-behavior-y: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -ms-overflow-style: scrollbar;
+        background-color: #1a1a1a;
+        /* No grey flash or callout when tapping, like a native app. */
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+      /* Shown until the app has loaded; the first visit downloads about 5 MB. */
+      #boot {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #bbbbbb;
+        font-family: -apple-system, Helvetica, sans-serif;
+        font-size: 15px;
+      }
+      #boot img {
+        width: 160px;
+        height: 160px;
+        border-radius: 36px;
+        margin-bottom: 24px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <div style="color: #fff; font-family: Helvetica, sans-serif; margin: 10%;">
+        ACNH Pocket Guide needs JavaScript to run.
+      </div>
+    </noscript>
+    <div id="root">
+      <div id="boot">
+        <img src="/icons/icon-512.png" alt="" />
+        <div>Loading…</div>
+      </div>
+    </div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (e) {
+            console.warn('Service worker registration failed', e);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   I18nManager,
-  LayoutChangeEvent,
-  StatusBarAnimation,
-  StyleProp,
   StyleSheet,
-  ViewStyle,
   Keyboard,
   StatusBar,
 } from 'react-native';

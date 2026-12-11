@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {TextInput, Linking, TouchableOpacity, ScrollView, View, Dimensions, Text, Image} from 'react-native';
 import ListPage from '../components/ListPage';
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import TextFont from '../components/TextFont'
 import StoreHoursContainer from '../components/StoreHoursContainer';
 import colors from '../Colors'

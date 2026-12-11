@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {AccessibilityInfo, Image, Vibration, TouchableOpacity, StyleSheet, DrawerLayoutAndroid, View, Text, TouchableNativeFeedback, Dimensions} from 'react-native';
+import {AccessibilityInfo, Image, Vibration, TouchableOpacity, StyleSheet, View, Text, Dimensions} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import Popup from './Popup';
 import ToggleSwitch from 'toggle-switch-react-native'

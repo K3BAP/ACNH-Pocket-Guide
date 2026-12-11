@@ -1,18 +1,10 @@
 import React, {Component} from 'react';
-import {
-  Dimensions,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  TouchableNativeFeedback,
-  Image,
-  Vibration,
-} from 'react-native';
+import {Dimensions, StyleSheet, Text, TouchableOpacity, View, Image, Vibration} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import {attemptToTranslate, capitalizeFirst, getSettingsString} from "../LoadJsonData"
 import colors from '../Colors.js';
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 
 class SidebarElement extends Component {
  

@@ -1,10 +1,11 @@
 import React, {Component} from 'react';
-import {ScrollView, Text, View, Image, TouchableNativeFeedback} from 'react-native';
+import {ScrollView, Text, View, Image} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont';
 import colors from '../Colors'
 import {SubHeader, MailLink, Header} from "../components/Formattings"
 import { Supporters } from './CreditsPage';
-import * as InAppPurchases from 'expo-in-app-purchases';
+import * as InAppPurchases from '../InAppPurchases';
 import { attemptToTranslate, capitalize, capitalizeFirst, openURL } from '../LoadJsonData';
 import Popup, { PopupInfoCustom } from '../components/Popup';
 import { TouchableOpacity } from 'react-native-gesture-handler';

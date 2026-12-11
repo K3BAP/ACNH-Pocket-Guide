@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Vibration, TouchableOpacity, StyleSheet, DrawerLayoutAndroid, View, Text, TouchableNativeFeedback} from 'react-native';
+import {Vibration, TouchableOpacity, StyleSheet, View, Text} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import {getSettingsString} from "../LoadJsonData"
 

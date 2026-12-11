@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Image, StyleSheet, View, TouchableNativeFeedback} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont'
 import colors from "../Colors"
 import {getCurrentDateObject} from "./DateFunctions"

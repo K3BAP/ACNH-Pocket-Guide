@@ -1,6 +1,7 @@
 import * as Font from 'expo-font';
 import React, {Component} from 'react';
-import {Dimensions, Image, View, Text, TouchableNativeFeedback} from 'react-native';
+import {Dimensions, Image, View, Text} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import {InfoLineBeside, InfoLineTriple, InfoLineDouble, InfoLine, Phrase, CircularImage, RightCornerCheck, LeftCornerImage, Title} from '../components/BottomSheetComponents';
 import colors from "../Colors"
 import {getPhotoShadow} from "../components/GetPhoto"

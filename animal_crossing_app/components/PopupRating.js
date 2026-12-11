@@ -13,7 +13,7 @@ import {
 import TextFont from "./TextFont";
 import ButtonComponent from "./ButtonComponent";
 import colors from "../Colors";
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import Popup from "./Popup";
 import {MailLink} from "./Formattings";
 import { getSettingsString, openURL } from "../LoadJsonData";

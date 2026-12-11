@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Animated,FlatList, Dimensions, Vibration,TouchableNativeFeedback,TouchableOpacity,StyleSheet, Text, View, Image} from 'react-native';
+import {Animated, FlatList, Dimensions, Vibration, TouchableOpacity, StyleSheet, Text, View, Image} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont';
 import {removeAccents,getStorage, commas, checkOff} from "../LoadJsonData"
 import colors from '../Colors'

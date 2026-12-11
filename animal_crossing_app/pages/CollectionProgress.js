@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import ProgressContainerToggle from '../components/ProgressContainer';
 import TextFont from '../components/TextFont';
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import { Vibration, TouchableOpacity, View } from 'react-native';
 import {setSettingsString, getCurrentVillagerNamesString, getInverseVillagerFilters, capitalize,countCollection,getStorage, countCollectionSpecial, collectionListRemoveDuplicates, countCollectionAchievements, countAchievements, attemptToTranslate, getSettingsString} from "../LoadJsonData"
 import { PopupRaw } from '../components/Popup';

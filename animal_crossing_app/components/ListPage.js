@@ -1,5 +1,6 @@
 import React, {Component, useState, useRef, useEffect} from 'react';
-import {TouchableOpacity, View, Animated,StyleSheet,RefreshControl, Vibration, TouchableNativeFeedback, Image} from 'react-native';
+import {TouchableOpacity, View, Animated, StyleSheet, RefreshControl, Vibration, Image} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import Header, {HeaderLoading, HeaderActive, AmountCollected} from './Header';
 import ListItem from './ListItem';
 import {getInverseVillagerFilters, getCurrentVillagerFilters, determineDataGlobal, allVariationsChecked, inChecklist, inWishlist, generateMaterialsFilters, isInteger, attemptToTranslate, checkOff, inCustomLists, getCustomListsAmount, collectionListSave, determineFoodItem, initializeParadisePlanningGlobal, inVillagerParadise, variationsCheckedPercent, commas, setCustomListsAmount, getStorage} from "../LoadJsonData"
@@ -26,7 +27,7 @@ import {PopupBottomCustom, PopupOnlyLoading} from "./Popup"
 import {gameVersion, museumCategories, museumTitles} from "../Changelog"
 import GyroidPopup from '../popups/GyroidPopup';
 import FoodPopup from '../popups/FoodPopup';
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import { getHourlySongTitle } from '../pages/SongsPage';
 import { WishlistSelectionPopup } from '../pages/WishlistPage';
 import { BlueText } from './Formattings';

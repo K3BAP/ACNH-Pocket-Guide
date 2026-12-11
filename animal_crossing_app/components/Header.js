@@ -2,7 +2,7 @@ import React, {useState, Component, useEffect, forwardRef, useImperativeHandle} 
 import {Share, Image, TouchableOpacity, ImageBackground, StyleSheet, View, TextInput, Text, Vibration, Keyboard} from 'react-native';
 import TextFont from './TextFont'
 import FadeInOut from "./FadeInOut"
-import LottieView from 'lottie-react-native';
+import LottieView from './LottieView';
 import DelayInput from "react-native-debounce-input";
 import {capitalize, getSettingsString, attemptToTranslate, findItemCheckListKey, commas, setSettingsString, inChecklist, inWishlist, capitalizeFirst} from "../LoadJsonData"
 import GuideRedirectButton from "./PopupGuideRedirectButton"
@@ -236,7 +236,7 @@ const Header = forwardRef((props, ref) => {
       <GuideRedirectButton style={{position:"absolute", padding:15, right:10}} extraInfo={props.extraInfo} setPage={props.setPage}/>
       {props.title==="Wishlist"?<WishListShareButton style={{position:"absolute", padding:15, right:10, top: 2.5}}/>:<View/>}
       {moreMenu}
-      <ImageBackground source={props.appBarImage} style={{width:"100%", backgroundColor: props.appBarColor}}>
+      <ImageBackground source={props.appBarImage} style={{width:"100%", backgroundColor: props.appBarColor, overflow:"hidden"}} imageStyle={{height:"100%"}}>
         <View style={[styles.topSpace, {height: props.headerHeight / 1.5 + 10,}]}>
         </View>
         <View style={{height: props.headerHeight / 2}}>
@@ -325,7 +325,7 @@ export const HeaderLoading = (props) => {
   }
   return (
     <Animated.View entering={FadeIn.duration(global.reducedMotion ? 0 : 400)}>
-      <ImageBackground source={props.appBarImage} style={{width:"100%", backgroundColor: props.appBarColor}}>
+      <ImageBackground source={props.appBarImage} style={{width:"100%", backgroundColor: props.appBarColor, overflow:"hidden"}} imageStyle={{height:"100%"}}>
         <View style={[styles.topSpace, {height: props.headerHeight / 1.5 + 10,}]}>
         </View>
         <View style={{height: props.headerHeight / 2}}>

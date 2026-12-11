@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {View, ScrollView, Dimensions, Text, LogBox, TouchableOpacity, Image, TextInput, TouchableNativeFeedback, Vibration} from 'react-native';
+import {View, ScrollView, Dimensions, Text, LogBox, TouchableOpacity, Image, TextInput, Vibration} from 'react-native';
+import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import ListPage from '../components/ListPage';
 import colors from '../Colors.js';

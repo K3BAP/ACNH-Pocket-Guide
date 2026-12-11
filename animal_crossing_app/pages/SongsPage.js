@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {View, Dimensions, TouchableOpacity, BackHandler, Image, Vibration} from 'react-native';
 import ListPage from '../components/ListPage';
-import LottieView from 'lottie-react-native';
+import LottieView from '../components/LottieView';
 import colors from '../Colors.js';
 import { attemptToTranslate, capitalizeFirst, getSettingsString } from '../LoadJsonData';
 import TextFont from '../components/TextFont';

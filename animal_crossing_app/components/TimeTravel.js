@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
-import {Vibration,TouchableNativeFeedback,TouchableOpacity, View, Image, Animated, Dimensions} from 'react-native';
+import {Vibration, TouchableOpacity, View, Image, Animated, Dimensions} from 'react-native';
+import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import {getStorage, capitalize, commas, findObjectWithGlobal, setSettingsString} from "../LoadJsonData"
 import colors from '../Colors'
@@ -9,7 +10,7 @@ import { ToolItem } from './DurabilityList';
 import ButtonComponent from './ButtonComponent';
 import Popup from './Popup';
 import GuideRedirectButton from './PopupGuideRedirectButton';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker from './DateTimePicker';
 import { CustomDatePicker } from '../pages/SettingsPage';
 import { ConfigureHomePageSettingContainer } from '../pages/HomePage';
 

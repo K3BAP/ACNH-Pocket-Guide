@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {ScrollView, View, TouchableOpacity} from 'react-native';
+import {ScrollView, View, TouchableOpacity, Platform} from 'react-native';
 import FirebaseBackup from '../components/FirebaseBackup';
 import {SubHeader, HeaderNote, MailLink, Header} from "../components/Formattings"
 import {ExportFile, LoadFile, ExportClipboard, LoadClipboard} from '../components/LoadFile';
@@ -28,7 +28,7 @@ class BackupPage extends Component {
           <HeaderNote>Your email is only used as a Username and to verify identity for a lost password.</HeaderNote>
           <View style={{height: 15}}/>
           <FirebaseBackup/>
-          <AutoBackupSwitch/>
+          {Platform.OS!=="web" && <AutoBackupSwitch/>}
           <View style={{height: 35}}/>
           <SubHeader>Files</SubHeader>
           <View style={{paddingHorizontal:40}}>
