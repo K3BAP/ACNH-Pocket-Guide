@@ -5,7 +5,7 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1.00001, viewport-fit=cover"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1.00001, viewport-fit=cover, interactive-widget=resizes-visual"
     />
     <title>%WEB_TITLE%</title>
     <!-- Private copy for personal use: keep it out of search engines. -->
@@ -88,6 +88,18 @@
       // drops the focused search field and the keyboard closes again. Hide visualViewport so it
       // measures the page instead, which the keyboard doesn't change (rotation still works).
       try { Object.defineProperty(window, 'visualViewport', { value: undefined, configurable: true }); } catch (e) {}
+      // Android Chrome can resize the whole page for the keyboard instead, which reaches the app as
+      // a window resize with the same effect. While a text field has focus and the width is
+      // unchanged, keep that resize from the app (this listener runs before the app's own).
+      (function () {
+        var width = window.innerWidth;
+        window.addEventListener('resize', function (event) {
+          var el = document.activeElement;
+          var typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+          if (typing && window.innerWidth === width) { event.stopImmediatePropagation(); return; }
+          width = window.innerWidth;
+        });
+      })();
     </script>
   </head>
 

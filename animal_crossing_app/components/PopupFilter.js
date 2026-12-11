@@ -5,7 +5,8 @@ import {
   TouchableOpacity,
   View,
   Dimensions,
-  Image
+  Image,
+  Platform
 } from "react-native";
 import TextFont from "./TextFont";
 import ButtonComponent from "./ButtonComponent";
@@ -13,6 +14,12 @@ import colors from "../Colors";
 import {translateFilters, getStorage, attemptToTranslate, getSettingsString, addFilterPreset} from '../LoadJsonData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const filterDefinitions = require("../assets/data/Generated/filterDefinitions.json");
+
+// The filter list gives its separators flex 1 and its Confirm button flex 0. On a phone those
+// keep their own height; in a browser flex 1 splits each row's height between the item and its
+// separator (grey bars over the text), and flex 0 squeezes the button to its padding.
+// flex -1 is "keep your own height" in both.
+const webFixedSize = Platform.OS === "web" ? {flex: -1} : {};
 import SectionedMultiSelect from 'react-native-sectioned-multi-select';
 import {MaterialIcons} from '@expo/vector-icons';
 import { AnimatedPopupWrapper } from "./PopupAnimatedWrapper";
@@ -503,7 +510,7 @@ class PopupFilter extends Component {
                       style={{width:18,height:18,resizeMode:'contain',transform: [{ rotate: '90deg'}], opacity: 0.6}}
                       source={global.darkMode ? require("../assets/icons/leftArrowWhite.png") : require("../assets/icons/leftArrow.png")}
                     />}
-                    styles={{separator:{backgroundColor: colors.lightDarkAccent[global.darkMode], height:2},chipText:{fontFamily:"ArialRoundedBold", fontSize:14, color:colors.textBlack[global.darkMode]},confirmText:{padding:7},container:{backgroundColor:colors.white[global.darkMode], borderRadius:15}, selectedItem:{backgroundColor:colors.lightDarkAccent[global.darkMode], marginHorizontal:5, paddingHorizontal:10, borderRadius:5,}, subItem:{marginHorizontal:5, paddingHorizontal:10, paddingVertical:7, marginBottom:2}, item:{paddingVertical:12}, searchBar:{backgroundColor:colors.lightDarkAccent2[global.darkMode]}, searchTextInput:{color:colors.textBlack[global.darkMode]}}}
+                    styles={{separator:{backgroundColor: colors.lightDarkAccent[global.darkMode], height:2, ...webFixedSize}, subSeparator:{height:0, ...webFixedSize}, button: webFixedSize,chipText:{fontFamily:"ArialRoundedBold", fontSize:14, color:colors.textBlack[global.darkMode]},confirmText:{padding:7},container:{backgroundColor:colors.white[global.darkMode], borderRadius:15}, selectedItem:{backgroundColor:colors.lightDarkAccent[global.darkMode], marginHorizontal:5, paddingHorizontal:10, borderRadius:5,}, subItem:{marginHorizontal:5, paddingHorizontal:10, paddingVertical:7, marginBottom:2}, item:{paddingVertical:12}, searchBar:{backgroundColor:colors.lightDarkAccent2[global.darkMode]}, searchTextInput:{color:colors.textBlack[global.darkMode]}}}
                     modalWithTouchable={true}
                     itemFontFamily={{fontFamily:"ArialRoundedBold"}}
                     subItemFontFamily={{fontFamily:"ArialRounded"}}

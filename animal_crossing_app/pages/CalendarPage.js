@@ -1,5 +1,5 @@
 import React, {Component, useEffect, useState} from 'react';
-import {Animated, FlatList, Dimensions, Vibration, Image, StyleSheet, Text, View, TouchableOpacity} from 'react-native';
+import {Animated, FlatList, Dimensions, Vibration, Image, StyleSheet, Text, View, TouchableOpacity, Platform} from 'react-native';
 import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont';
 import colors from '../Colors'
@@ -465,7 +465,7 @@ export class AllEventsList extends Component{
     return(<>
       <View style={{flex:1, backgroundColor:colors.background[global.darkMode],}}>
         <Animated.View style={{width:Dimensions.get('window').width,position:"absolute", zIndex:1, transform: [{ translateY: this.translateY }]}}>
-          <View style={{backgroundColor: colors.background[global.darkMode], flex: 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
+          <View style={{backgroundColor: colors.background[global.darkMode], flex: Platform.OS==="web" ? -1 : 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
             <HeaderFlatList disableItemStats disableCollectedTotal={true} disableFilters={true} disableSearch={false} title={"Events"} headerHeight={this.headerHeight} updateSearch={this.handleSearch} appBarColor={colors.background[global.darkMode]} searchBarColor={colors.searchbarBG[global.darkMode]} titleColor={colors.textBlack[global.darkMode]}/>
           </View>
         </Animated.View>

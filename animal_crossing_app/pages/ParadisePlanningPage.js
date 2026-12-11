@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Animated,FlatList, Dimensions, TouchableOpacity,StyleSheet, Text, View, Image, Vibration} from 'react-native';
+import {Animated,FlatList, Dimensions, TouchableOpacity,StyleSheet, Text, View, Image, Vibration, Platform} from 'react-native';
 import {removeAccents,getStorage, findObject, attemptToTranslateItem, getSettingsString, attemptToTranslateSpecial, attemptToTranslate, checkOff, removeAndSaveParadisePlanningList, addAndSaveParadisePlanningList, addAndSaveParadisePlanning, removeAndSaveParadisePlanning, initializeParadisePlanningGlobal, invertAndSaveParadisePlanningList, inVillagerParadise} from "../LoadJsonData"
 import colors from '../Colors'
 import {attemptToTranslateAchievement} from "../LoadJsonData"
@@ -196,7 +196,7 @@ export default class ParadisePlanningPage extends Component {
   render(){
     if(!this.state.loaded){
       return <Animated.View style={{width:Dimensions.get('window').width,position:"absolute", zIndex:1, transform: [{ translateY: this.translateY }]}}>
-        <View style={{backgroundColor: colors.background[global.darkMode], flex: 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
+        <View style={{backgroundColor: colors.background[global.darkMode], flex: Platform.OS==="web" ? -1 : 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
           <Header disableItemStats={true} disableCollectedTotal disableFilters={true} disableSearch={false} title={"Paradise Planning"} headerHeight={this.headerHeight} updateSearch={this.handleSearch} appBarColor={colors.paradisePlansAppBar[global.darkMode]} searchBarColor={colors.searchbarBG[global.darkMode]} titleColor={colors.textBlack[global.darkMode]}/>
         </View>
       </Animated.View>
@@ -225,7 +225,7 @@ export default class ParadisePlanningPage extends Component {
         />
       </FadeInOut>
       <Animated.View style={{width:Dimensions.get('window').width,position:"absolute", zIndex:1, transform: [{ translateY: this.translateY }]}}>
-        <View style={{backgroundColor: colors.background[global.darkMode], flex: 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
+        <View style={{backgroundColor: colors.background[global.darkMode], flex: Platform.OS==="web" ? -1 : 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
           <Header disableItemStats={true} disableCollectedTotal invertCheckItemsListed={()=>{this.invertCheckItemsListed()}} unCheckAllItemsListed={()=>{this.unCheckAllItemsListed()}} checkAllItemsListed={()=>{this.checkAllItemsListed()}} customButton={<CycleCheckListFilter setFilter={this.state.setFilter} cycleFilter={this.cycleFilter}/>} disableFilters={true} disableSearch={false} title={"Paradise Planning"} headerHeight={this.headerHeight} updateSearch={this.handleSearch} appBarColor={colors.paradisePlansAppBar[global.darkMode]} searchBarColor={colors.searchbarBG[global.darkMode]} titleColor={colors.textBlack[global.darkMode]}/>
         </View>
       </Animated.View>

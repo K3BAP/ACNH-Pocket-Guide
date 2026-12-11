@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {AccessibilityInfo, Image, Vibration, TouchableOpacity, StyleSheet, View, Text, Dimensions} from 'react-native';
+import {AccessibilityInfo, Image, Vibration, TouchableOpacity, StyleSheet, View, Text, Dimensions, Platform} from 'react-native';
 import TouchableNativeFeedback from './TouchableNativeFeedback';
 import TextFont from './TextFont';
 import Popup from './Popup';
@@ -131,6 +131,9 @@ const styles = StyleSheet.create({
   },
   textContainer:{
     marginLeft: 15,
+    // In a browser the label's box would otherwise be as wide as the whole sentence and run
+    // under the switch instead of wrapping.
+    ...(Platform.OS==="web" ? {flexShrink: 1} : {}),
   },
   settingsImage: {
     width: 30,

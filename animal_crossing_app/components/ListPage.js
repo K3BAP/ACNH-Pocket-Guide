@@ -4,7 +4,7 @@ import TouchableNativeFeedback from './TouchableNativeFeedback';
 import Header, {HeaderLoading, HeaderActive, AmountCollected} from './Header';
 import ListItem from './ListItem';
 import {getInverseVillagerFilters, getCurrentVillagerFilters, determineDataGlobal, allVariationsChecked, inChecklist, inWishlist, generateMaterialsFilters, isInteger, attemptToTranslate, checkOff, inCustomLists, getCustomListsAmount, collectionListSave, determineFoodItem, initializeParadisePlanningGlobal, inVillagerParadise, variationsCheckedPercent, commas, setCustomListsAmount, getStorage} from "../LoadJsonData"
-import {Dimensions } from "react-native";
+import {Dimensions, Platform } from "react-native";
 import {Variations,Phrase, CircularImage, RightCornerCheck, LeftCornerImage, Title, getVariations, howManyVariationsChecked} from './BottomSheetComponents';
 import colors from "../Colors.js"
 import {getCurrentDateObject, getMonthShort, isActive2} from "./DateFunctions"
@@ -1211,7 +1211,9 @@ function ListPage(props){
 
     </>);
   var paddingTop = headerHeight*1.18;
-  var paddingBottom = Dimensions.get('window').height;
+  // On a phone the list's own bottom padding doesn't add scroll room; in a browser it is part of
+  // the scroll area and left a whole empty screen below the end of every list.
+  var paddingBottom = Platform.OS==="web" ? 0 : Dimensions.get('window').height;
   if (props.title==="" && !props.activeCreatures){
     header = <View/>;
     paddingTop = 20;

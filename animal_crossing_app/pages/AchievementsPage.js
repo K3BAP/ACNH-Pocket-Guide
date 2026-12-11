@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Animated, FlatList, Dimensions, Vibration, TouchableOpacity, StyleSheet, Text, View, Image} from 'react-native';
+import {Animated, FlatList, Dimensions, Vibration, TouchableOpacity, StyleSheet, Text, View, Image, Platform} from 'react-native';
 import TouchableNativeFeedback from '../components/TouchableNativeFeedback';
 import TextFont from '../components/TextFont';
 import {removeAccents,getStorage, commas, checkOff} from "../LoadJsonData"
@@ -138,7 +138,7 @@ export default class AchievementsPage extends Component {
         contentContainerStyle={{paddingBottom:Dimensions.get('window').height/3}}
       />
       <Animated.View style={{width:Dimensions.get('window').width,position:"absolute", zIndex:1, transform: [{ translateY: this.translateY }]}}>
-        <View style={{backgroundColor: colors.background[global.darkMode], flex: 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
+        <View style={{backgroundColor: colors.background[global.darkMode], flex: Platform.OS==="web" ? -1 : 1,justifyContent: 'flex-end',height:this.headerHeight,}}>
           <Header disableItemStats disableCollectedTotal customButton={<CycleCheckListFilter setFilter={this.state.setFilter} cycleFilter={this.cycleFilter}/>} invertCheckItemsListed={()=>{this.invertCheckItemsListed()}} unCheckAllItemsListed={()=>{this.unCheckAllItemsListed()}} checkAllItemsListed={()=>{this.checkAllItemsListed()}} disableFilters={true} disableSearch={false} title={"Achievements"} headerHeight={this.headerHeight} updateSearch={this.handleSearch} appBarColor={colors.achievementsAppBar[global.darkMode]} searchBarColor={colors.searchbarBG[global.darkMode]} titleColor={colors.textBlack[global.darkMode]}/>
         </View>
       </Animated.View>
